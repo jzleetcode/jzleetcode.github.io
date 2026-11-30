@@ -3,7 +3,7 @@ author: JZ
 pubDatetime: 2026-11-17T19:43:16Z
 modDatetime: 2026-11-17T19:43:16Z
 title: LeetCode 2592 Maximize Greatness of an Array
-featured: true
+featured: false
 tags:
   - a-array
   - a-two-pointers
