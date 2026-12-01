@@ -1,9 +1,9 @@
 ---
 author: JZ
 pubDatetime: 2026-11-18T19:51:04Z
-modDatetime: 2026-11-18T19:51:04Z
+modDatetime: 2026-12-01T19:51:00Z
 title: LeetCode 2090 K Radius Subarray Averages
-featured: true
+featured: false
 tags:
   - a-array
   - a-sliding-window
