@@ -3,7 +3,7 @@ author: JZ
 pubDatetime: 2026-11-19T19:46:18Z
 modDatetime: 2026-11-19T19:46:18Z
 title: LeetCode 2369 Check if There is a Valid Partition For The Array
-featured: true
+featured: false
 tags:
   - a-array
   - a-dynamic-programming
