@@ -3,7 +3,7 @@ author: JZ
 pubDatetime: 2026-11-20T19:44:13Z
 modDatetime: 2026-11-20T19:44:13Z
 title: LeetCode 3042 Count Prefix and Suffix Pairs I
-featured: true
+featured: false
 tags:
   - a-string
   - a-array
