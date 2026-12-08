@@ -3,7 +3,7 @@ author: JZ
 pubDatetime: 2026-11-22T19:47:46Z
 modDatetime: 2026-11-22T19:47:46Z
 title: LeetCode 2367 Number of Arithmetic Triplets
-featured: true
+featured: false
 tags:
   - a-array
   - a-hash
