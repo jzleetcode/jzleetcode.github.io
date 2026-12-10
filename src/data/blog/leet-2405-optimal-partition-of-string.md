@@ -3,7 +3,7 @@ author: JZ
 pubDatetime: 2026-11-23T19:44:01Z
 modDatetime: 2026-11-23T19:44:01Z
 title: LeetCode 2405 Optimal Partition of String
-featured: true
+featured: false
 tags:
   - a-greedy
   - a-string
