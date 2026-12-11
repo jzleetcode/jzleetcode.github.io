@@ -3,7 +3,7 @@ author: JZ
 pubDatetime: 2026-11-24T20:06:14Z
 modDatetime: 2026-11-24T20:06:14Z
 title: LeetCode 1306 Jump Game III
-featured: true
+featured: false
 tags:
   - a-bfs
   - a-dfs
