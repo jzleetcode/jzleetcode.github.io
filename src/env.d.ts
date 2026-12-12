@@ -9,5 +9,4 @@ interface Window {
     setPreference?: () => void;
     reflectPreference?: () => void;
   };
-  msAdsQueue: Array<(fn: () => void) => void>;
 }
