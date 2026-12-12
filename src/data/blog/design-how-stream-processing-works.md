@@ -56,7 +56,7 @@ DataStream<Alert> alerts = events
 alerts.addSink(new AlertSink());
 ```
 
-But this isn't executed line by line. Flink compiles it into a **JobGraph** — a DAG of operators that can be distributed across a cluster. The compilation happens in [`StreamGraphGenerator`](https://github.com/apache/flink/blob/master/flink-streaming-java/src/main/java/org/apache/flink/streaming/api/graph/StreamGraphGenerator.java), which walks the user's transformations and builds an intermediate `StreamGraph`, then optimizes it into a `JobGraph` by **chaining** operators that can run in the same thread.
+But this isn't executed line by line. Flink compiles it into a **JobGraph** — a DAG of operators that can be distributed across a cluster. The compilation happens in [`StreamGraphGenerator`](https://github.com/apache/flink/blob/release-1.20/flink-streaming-java/src/main/java/org/apache/flink/streaming/api/graph/StreamGraphGenerator.java), which walks the user's transformations and builds an intermediate `StreamGraph`, then optimizes it into a `JobGraph` by **chaining** operators that can run in the same thread.
 
 ### Operator Chaining
 
@@ -77,7 +77,7 @@ If two operators have the same parallelism and are connected by a forward partit
   +--------+                    +--------+
 ```
 
-Chained operators avoid serialization and network transfer between them. The chaining logic lives in [`StreamingJobGraphGenerator.isChainable()`](https://github.com/apache/flink/blob/master/flink-streaming-java/src/main/java/org/apache/flink/streaming/api/graph/StreamingJobGraphGenerator.java) and checks conditions like: same parallelism, forward partitioning, neither operator disables chaining.
+Chained operators avoid serialization and network transfer between them. The chaining logic lives in [`StreamingJobGraphGenerator.isChainable()`](https://github.com/apache/flink/blob/release-1.20/flink-streaming-java/src/main/java/org/apache/flink/streaming/api/graph/StreamingJobGraphGenerator.java) and checks conditions like: same parallelism, forward partitioning, neither operator disables chaining.
 
 ## Cluster Architecture
 
@@ -240,7 +240,7 @@ public class BoundedOutOfOrdernessWatermarks<T> implements WatermarkGenerator<T>
 }
 ```
 
-When an operator has multiple input streams, it takes the **minimum** watermark across all inputs — the slowest stream determines progress. This is handled by [`StatusWatermarkValve`](https://github.com/apache/flink/blob/master/flink-streaming-java/src/main/java/org/apache/flink/streaming/runtime/watermarkstatus/StatusWatermarkValve.java).
+When an operator has multiple input streams, it takes the **minimum** watermark across all inputs — the slowest stream determines progress. This is handled by [`StatusWatermarkValve`](https://github.com/apache/flink/blob/release-1.20/flink-streaming-java/src/main/java/org/apache/flink/streaming/runtime/watermarkstatus/StatusWatermarkValve.java).
 
 ## Windowing: Grouping Events by Time
 
@@ -272,7 +272,7 @@ Windows are how you turn an infinite stream into finite chunks for aggregation. 
      e1 e2 e3                  e4       e5 e6            e7
 ```
 
-The window assignment logic is in [`WindowAssigner`](https://github.com/apache/flink/blob/master/flink-streaming-java/src/main/java/org/apache/flink/streaming/api/windowing/assigners/WindowAssigner.java). For tumbling windows, the assignment is beautifully simple — just align to the window size:
+The window assignment logic is in [`WindowAssigner`](https://github.com/apache/flink/blob/release-1.20/flink-streaming-java/src/main/java/org/apache/flink/streaming/api/windowing/assigners/WindowAssigner.java). For tumbling windows, the assignment is beautifully simple — just align to the window size:
 
 ```java
 // from TumblingEventTimeWindows
@@ -287,7 +287,7 @@ public static long getWindowStartWithOffset(long timestamp, long offset, long wi
 }
 ```
 
-When a watermark advances past a window's end time, the [`WindowOperator`](https://github.com/apache/flink/blob/master/flink-streaming-java/src/main/java/org/apache/flink/streaming/runtime/operators/windowing/WindowOperator.java) fires the window — it calls the user's aggregation function on all events in the window and emits the result downstream.
+When a watermark advances past a window's end time, the [`WindowOperator`](https://github.com/apache/flink/blob/release-1.20/flink-streaming-java/src/main/java/org/apache/flink/streaming/runtime/operators/windowing/WindowOperator.java) fires the window — it calls the user's aggregation function on all events in the window and emits the result downstream.
 
 ### Late Events
 
@@ -360,7 +360,7 @@ Under the hood, state lives in a **state backend**. Flink has two main options:
 
 The `HashMapStateBackend` stores everything on the JVM heap as regular Java objects. It's fast but limited by memory. The `EmbeddedRocksDBStateBackend` uses an embedded [RocksDB](https://github.com/facebook/rocksdb) instance per operator — state spills to local disk when it exceeds memory, and checkpoints can be taken incrementally (only changed SST files are uploaded).
 
-The state backend abstraction is defined in [`StateBackend`](https://github.com/apache/flink/blob/master/flink-runtime/src/main/java/org/apache/flink/runtime/state/StateBackend.java), and RocksDB state access goes through [`RocksDBValueState`](https://github.com/apache/flink/blob/master/flink-state-backends/flink-statebackend-rocksdb/src/main/java/org/apache/flink/contrib/streaming/state/RocksDBValueState.java).
+The state backend abstraction is defined in [`StateBackend`](https://github.com/apache/flink/blob/master/flink-runtime/src/main/java/org/apache/flink/runtime/state/StateBackend.java), and RocksDB state access goes through [`RocksDBValueState`](https://github.com/apache/flink/blob/release-1.20/flink-state-backends/flink-statebackend-rocksdb/src/main/java/org/apache/flink/contrib/streaming/state/RocksDBValueState.java).
 
 ## Checkpointing: Fault Tolerance Without Stopping
 
@@ -465,7 +465,7 @@ When an operator has multiple inputs, it must **align** barriers before snapshot
 
 This alignment ensures the snapshot captures a **consistent cut** — the state reflects having processed all records before the barrier on every input, and none after.
 
-The alignment logic is in [`CheckpointedInputGate`](https://github.com/apache/flink/blob/master/flink-streaming-java/src/main/java/org/apache/flink/streaming/runtime/io/checkpointing/CheckpointedInputGate.java) and [`SingleCheckpointBarrierHandler`](https://github.com/apache/flink/blob/master/flink-streaming-java/src/main/java/org/apache/flink/streaming/runtime/io/checkpointing/SingleCheckpointBarrierHandler.java).
+The alignment logic is in [`CheckpointedInputGate`](https://github.com/apache/flink/blob/release-1.20/flink-streaming-java/src/main/java/org/apache/flink/streaming/runtime/io/checkpointing/CheckpointedInputGate.java) and [`SingleCheckpointBarrierHandler`](https://github.com/apache/flink/blob/release-1.20/flink-streaming-java/src/main/java/org/apache/flink/streaming/runtime/io/checkpointing/SingleCheckpointBarrierHandler.java).
 
 ### Unaligned Checkpoints
 
@@ -516,7 +516,7 @@ Flink solves this with **two-phase commit** for sinks that support transactions:
 2. **Commit**: When the checkpoint completes (all operators acknowledged), the sink commits the transaction. Records become visible atomically.
 3. **On failure**: Uncommitted transactions are aborted. After recovery from the last checkpoint, Flink starts a new transaction and re-writes.
 
-The two-phase commit protocol is abstracted in [`TwoPhaseCommitSinkFunction`](https://github.com/apache/flink/blob/master/flink-streaming-java/src/main/java/org/apache/flink/streaming/api/functions/sink/TwoPhaseCommitSinkFunction.java).
+The two-phase commit protocol is abstracted in [`TwoPhaseCommitSinkFunction`](https://github.com/apache/flink/blob/release-1.20/flink-streaming-java/src/main/java/org/apache/flink/streaming/api/functions/sink/TwoPhaseCommitSinkFunction.java).
 
 ## Recovery: What Happens When Things Fail
 
@@ -628,7 +628,7 @@ Production Flink clusters routinely process **millions of events per second** pe
 2. Chandy and Lamport, "Distributed Snapshots: Determining Global States of Distributed Systems," ACM TOCS, 1985 [paper](https://lamport.azurewebsites.net/pubs/chandy.pdf)
 3. Apache Flink documentation [docs](https://nightlies.apache.org/flink/flink-docs-stable/)
 4. Flink checkpoint coordinator [`CheckpointCoordinator.java`](https://github.com/apache/flink/blob/master/flink-runtime/src/main/java/org/apache/flink/runtime/checkpoint/CheckpointCoordinator.java)
-5. Flink stream graph generator [`StreamGraphGenerator.java`](https://github.com/apache/flink/blob/master/flink-streaming-java/src/main/java/org/apache/flink/streaming/api/graph/StreamGraphGenerator.java)
+5. Flink stream graph generator [`StreamGraphGenerator.java`](https://github.com/apache/flink/blob/release-1.20/flink-streaming-java/src/main/java/org/apache/flink/streaming/api/graph/StreamGraphGenerator.java)
 6. Flink watermark strategy [`BoundedOutOfOrdernessWatermarks.java`](https://github.com/apache/flink/blob/master/flink-core/src/main/java/org/apache/flink/api/common/eventtime/BoundedOutOfOrdernessWatermarks.java)
 7. Flink state backend [`StateBackend.java`](https://github.com/apache/flink/blob/master/flink-runtime/src/main/java/org/apache/flink/runtime/state/StateBackend.java)
 8. Flink network stack and credit-based flow control [blog](https://flink.apache.org/2019/06/05/flink-network-stack.html)

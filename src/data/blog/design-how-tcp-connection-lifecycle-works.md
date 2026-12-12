@@ -15,7 +15,7 @@ description: "Follow one TCP connection from SYN to TIME-WAIT: sequence numbers,
 
 You open a browser and ask a server for a page. Before an HTTP request can travel over a new TCP connection, the two machines need to agree on a connection and on where each direction's byte numbers begin. Later, when the page is delivered, each direction has to finish independently.
 
-The [TCP specification, RFC 9293](https://www.rfc-editor.org/rfc/rfc9293.html), describes both conversations. We will follow one ordinary connection, rather than cover retransmission algorithms or [congestion control](./design-how-tcp-congestion-control-works.md). HTTP/3 uses QUIC instead of TCP, so this story applies to a TCP-based connection, such as HTTP/1.1 or HTTP/2.
+The [TCP specification, RFC 9293](https://www.rfc-editor.org/rfc/rfc9293.html), describes both conversations. We will follow one ordinary connection, rather than cover retransmission algorithms or [congestion control](/posts/design-how-tcp-congestion-control-works/). HTTP/3 uses QUIC instead of TCP, so this story applies to a TCP-based connection, such as HTTP/1.1 or HTTP/2.
 
 One connection is identified by its two IP addresses and two ports: the **four-tuple**. A server can listen on port 443 and still keep many client connections separate because each has its own four-tuple. The listening socket and an established connection are not the same thing.
 

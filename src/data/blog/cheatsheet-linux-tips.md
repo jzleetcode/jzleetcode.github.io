@@ -312,7 +312,7 @@ $ echo $SHELL
 
 ## Shell `!` and `$` quick reference
 
-### History (`!^`, `!$`, `!!`, …)
+### History expansion
 
 ```shell
 sudo !!  # !! repeat last command (e.g. add forgotten sudo)
@@ -329,7 +329,7 @@ cp ~/Downloads/report.pdf /tmp/  # previous command (meant mv not cp)
 !42  # !n history event by number (see `history` for numbers)
 ```
 
-### Parameters (`$@`, `$1`, `$?`, …)
+### Shell parameters
 
 ```shell
 echo "$0"  # $0 script name (or shell name if interactive)
@@ -349,7 +349,7 @@ echo "$!"  # $! PID of last background job
 echo "$_"  # $_ last argument of previous command
 ```
 
-### `$_` vs `!$`
+### Last argument vs last history word
 
 - **`$_`** — Special **parameter**: last argument of the previous simple command (bash updates it after each command). Use in **scripts**; does not rely on history expansion.
 - **`!$`** — **History expansion**: last word of the **previous history line** (same event as `!!`). Needs history (e.g. bash `set -H`, usually on in interactive shells). Uncommon in scripts where history is often off.

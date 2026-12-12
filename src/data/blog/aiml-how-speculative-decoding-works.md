@@ -23,7 +23,7 @@ description: "A practical explanation of speculative decoding: how a small draft
 
 An autoregressive language model writes a response one token at a time. To produce token 2, it needs token 1. To produce token 3, it needs tokens 1 and 2. Even when a GPU can do a lot of arithmetic in parallel, the next token cannot be chosen until the current step finishes.
 
-That creates a strange workload. A large model may spend a lot of time moving its weights from GPU memory for each small decoding step. The GPU can be underused while the application waits for the next step to finish. The [LLM KV-cache article](./aiml-how-llm-kv-cache-works.md) explains how the cache avoids recalculating earlier attention values; speculative decoding attacks a different cost: the number of sequential steps the large model must take.
+That creates a strange workload. A large model may spend a lot of time moving its weights from GPU memory for each small decoding step. The GPU can be underused while the application waits for the next step to finish. The [LLM KV-cache article](/posts/aiml-how-llm-kv-cache-works/) explains how the cache avoids recalculating earlier attention values; speculative decoding attacks a different cost: the number of sequential steps the large model must take.
 
 The basic question is: can a cheaper process guess several future tokens, then ask the large model to check those guesses together?
 
@@ -103,4 +103,4 @@ The original papers describe the distribution-preserving algorithms, while servi
 1. [Leviathan, Kalman, and Matias, “Fast Inference from Transformers via Speculative Decoding”](https://arxiv.org/abs/2211.17192), ICML 2023.
 2. [Chen et al., “Accelerating Large Language Model Decoding with Speculative Sampling”](https://arxiv.org/abs/2302.01318), 2023.
 3. [vLLM documentation: Speculative Decoding](https://docs.vllm.ai/en/latest/features/speculative_decoding/), including [acceptance metrics](https://docs.vllm.ai/en/latest/features/speculative_decoding/acceptance_metrics/).
-4. [How the LLM KV Cache Works](./aiml-how-llm-kv-cache-works.md), for the complementary cache optimization.
+4. [How the LLM KV Cache Works](/posts/aiml-how-llm-kv-cache-works/), for the complementary cache optimization.

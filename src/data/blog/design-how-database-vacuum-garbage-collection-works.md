@@ -372,5 +372,5 @@ The core problem — cleaning up old MVCC versions — appears in every MVCC dat
 3. [PostgreSQL Source: visibilitymap.c](https://github.com/postgres/postgres/blob/master/src/backend/access/heap/visibilitymap.c)
 4. [PostgreSQL Source: transam.h](https://github.com/postgres/postgres/blob/master/src/include/access/transam.h)
 5. [Hironobu Suzuki: The Internals of PostgreSQL — Chapter 6: VACUUM Processing](https://www.interdb.jp/pg/pgsql06.html)
-6. [Cybertec: PostgreSQL VACUUM and Autovacuum Demystified](https://www.cybertec-postgresql.com/en/vacuum-autovacuum-demystified/)
+6. [PostgreSQL documentation: Routine Vacuuming](https://www.postgresql.org/docs/current/routine-vacuuming.html)
 7. [TiDB Documentation: GC Overview](https://docs.pingcap.com/tidb/stable/garbage-collection-overview)

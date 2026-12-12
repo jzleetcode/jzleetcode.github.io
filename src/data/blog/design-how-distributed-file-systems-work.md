@@ -471,6 +471,6 @@ Data locality is the reason HDFS co-deploys storage and compute on the same mach
 ## References
 
 1. Ghemawat, S., Gobioff, H., Leung, S.-T. "The Google File System." SOSP 2003. [PDF](https://static.googleusercontent.com/media/research.google.com/en//archive/gfs-sosp2003.pdf)
-2. Shvachko, K., Kuang, H., Radia, S., Chansler, R. "The Hadoop Distributed File System." MSST 2010. [PDF](https://storageconference.us/2010/Papers/MSST/Shvachko.pdf)
+2. Shvachko, K., Kuang, H., Radia, S., Chansler, R. "The Hadoop Distributed File System." MSST 2010. [PDF](https://ieeexplore.ieee.org/document/5496972)
 3. Apache Hadoop HDFS source code: [github.com/apache/hadoop](https://github.com/apache/hadoop/tree/trunk/hadoop-hdfs-project)
 4. White, T. "Hadoop: The Definitive Guide." O'Reilly, 4th Edition, 2015.

@@ -151,7 +151,7 @@ Posting lists are sorted arrays of document IDs. Instead of storing raw IDs, Luc
 ```
 
 Lucene uses a format called `FOR` (Frame of Reference) with patching, implemented in:
-[`org.apache.lucene.codecs.lucene101.ForUtil`](https://github.com/apache/lucene/blob/main/lucene/core/src/java/org/apache/lucene/codecs/lucene101/ForUtil.java)
+[`org.apache.lucene.codecs.lucene101.ForUtil`](https://github.com/apache/lucene/blob/releases/lucene/10.1.0/lucene/core/src/java/org/apache/lucene/codecs/lucene101/ForUtil.java)
 
 ## Scoring: TF-IDF and BM25
 
@@ -314,7 +314,7 @@ For an AND query, we need to intersect posting lists. Naive intersection of two 
 ```
 
 Lucene's skip list implementation for posting lists:
-[`Lucene101SkipReader.java`](https://github.com/apache/lucene/blob/main/lucene/core/src/java/org/apache/lucene/codecs/lucene101/Lucene101SkipReader.java)
+[`Lucene101PostingsReader.java`](https://github.com/apache/lucene/blob/releases/lucene/10.1.0/lucene/core/src/java/org/apache/lucene/codecs/lucene101/Lucene101PostingsReader.java)
 
 ### Top-K with Priority Queues
 
@@ -563,7 +563,7 @@ Since segments are immutable, deletes are handled with a **liveDocs** bitset:
 ```
 
 Lucene's liveDocs implementation:
-[`Lucene101LiveDocsFormat.java`](https://github.com/apache/lucene/blob/main/lucene/core/src/java/org/apache/lucene/codecs/lucene101/Lucene101LiveDocsFormat.java)
+[`Lucene90LiveDocsFormat.java`](https://github.com/apache/lucene/blob/releases/lucene/10.1.0/lucene/core/src/java/org/apache/lucene/codecs/lucene90/Lucene90LiveDocsFormat.java)
 
 ## References
 
@@ -575,4 +575,3 @@ Lucene's liveDocs implementation:
 6. Lucene's `TieredMergePolicy.java` [source](https://github.com/apache/lucene/blob/main/lucene/core/src/java/org/apache/lucene/index/TieredMergePolicy.java)
 7. Elasticsearch "Distributed Search" documentation [doc](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-your-data.html)
 8. Stefan Buttcher, Charles Clarke, Gordon Cormack, "Information Retrieval: Implementing and Evaluating Search Engines" (2010) — covers postings compression and query processing
-9. Jimmy Lin, "The Role of BM25 in Text Retrieval" [slides](https://cs.uwaterloo.ca/~jimmylin/publications/Lin_etal_SIGIR2021.pdf)

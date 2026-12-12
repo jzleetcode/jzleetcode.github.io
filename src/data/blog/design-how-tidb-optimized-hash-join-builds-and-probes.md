@@ -215,6 +215,6 @@ That division lets TiDB combine vectorized chunks, parallel workers, and memory 
 1. TiDB source: [`pkg/executor/join/hash_join_v2.go`](https://github.com/pingcap/tidb/blob/master/pkg/executor/join/hash_join_v2.go)
 2. TiDB source: [`pkg/executor/join/hash_join_base.go`](https://github.com/pingcap/tidb/blob/master/pkg/executor/join/hash_join_base.go)
 3. TiDB documentation: [Join reorder algorithm](https://docs.pingcap.com/tidb/stable/join-reorder)
-4. TiDB documentation: [EXPLAIN ANALYZE](https://docs.pingcap.com/tidb/stable/explain-analyze)
+4. TiDB documentation: [EXPLAIN ANALYZE](https://docs.pingcap.com/tidb/stable/sql-statement-explain-analyze/)
 5. TiDB documentation: [Memory control](https://docs.pingcap.com/tidb/stable/configure-memory-usage)
 6. Graefe, Goetz. [Query Evaluation Techniques for Large Databases](https://doi.org/10.1145/568271.223872), 1993.

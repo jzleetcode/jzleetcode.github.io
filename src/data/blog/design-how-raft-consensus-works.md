@@ -445,6 +445,6 @@ This **Multi-Raft** design scales horizontally: adding more servers spreads the 
 3. etcd/raft implementation [`raft.go`](https://github.com/etcd-io/raft/blob/main/raft.go)
 4. etcd/raft log replication [`log.go`](https://github.com/etcd-io/raft/blob/main/log.go)
 5. etcd/raft progress tracker [`tracker/progress.go`](https://github.com/etcd-io/raft/blob/main/tracker/progress.go)
-6. TiKV Raft module [`components/raft`](https://github.com/tikv/tikv/tree/master/components/raft)
+6. TiKV Raft implementation [`tikv/raft-rs`](https://github.com/tikv/raft-rs)
 7. Raft PhD dissertation (Ongaro, 2014) [thesis](https://web.stanford.edu/~ouster/cgi-bin/papers/OngaroPhD.pdf)
 8. Paxos Made Simple (Lamport, 2001) [paper](https://lamport.azurewebsites.net/pubs/paxos-simple.pdf)

@@ -251,7 +251,7 @@ This gives you Lamport-clock causality PLUS wall-clock correlation, at O(1) spac
 
 ### TiDB — Pure Physical TSO
 
-Contrast with TiDB (covered in a [previous post](./design-how-tidb-tso-works)): TiDB uses a centralized Timestamp Oracle that hands out monotonically increasing physical timestamps. This sidesteps the logical clock problem entirely by having a **single point of serialization**. The tradeoff is that all transactions must contact the TSO, which becomes a bottleneck and single point of failure (mitigated by batching and leader election).
+Contrast with TiDB (covered in a [previous post](/posts/design-how-tidb-tso-works/)): TiDB uses a centralized Timestamp Oracle that hands out monotonically increasing physical timestamps. This sidesteps the logical clock problem entirely by having a **single point of serialization**. The tradeoff is that all transactions must contact the TSO, which becomes a bottleneck and single point of failure (mitigated by batching and leader election).
 
 ## Summary of Logical Clock Families
 

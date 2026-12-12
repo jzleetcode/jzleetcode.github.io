@@ -442,7 +442,7 @@ With the merge base identified, Git does a **three-way merge** by comparing each
   line D       line D'      line D''       CONFLICT    (both changed)
 ```
 
-The merge driver (in [`ll-merge.c`](https://github.com/git/git/blob/master/ll-merge.c)) processes each file:
+The merge driver (in [`merge-ll.c`](https://github.com/git/git/blob/master/merge-ll.c)) processes each file:
 
 - **Both sides identical to base:** no change needed.
 - **Only one side changed:** take that side's version.
@@ -574,6 +574,6 @@ Every "complex" Git operation — rebase, cherry-pick, stash, worktree — is bu
 5. Pack object writer [`pack-objects.c`](https://github.com/git/git/blob/master/pack-objects.c)
 6. Delta compression format [`delta.h`](https://github.com/git/git/blob/master/delta.h)
 7. Merge base computation [`commit-reach.c`](https://github.com/git/git/blob/master/commit-reach.c)
-8. Low-level merge driver [`ll-merge.c`](https://github.com/git/git/blob/master/ll-merge.c)
+8. Low-level merge driver [`merge-ll.c`](https://github.com/git/git/blob/master/merge-ll.c)
 9. Linus Torvalds' initial Git commit (2005) [commit](https://github.com/git/git/commit/e83c5163316f89bfbde7d9ab23ca2e25604af290)
 10. Git pack format documentation [doc](https://git-scm.com/docs/pack-format)

@@ -315,7 +315,7 @@ class Acceptor:
 
 1. Lamport, L. "The Part-Time Parliament" (1998) [paper](https://lamport.azurewebsites.net/pubs/lamport-paxos.pdf)
 2. Lamport, L. "Paxos Made Simple" (2001) [paper](https://lamport.azurewebsites.net/pubs/paxos-simple.pdf)
-3. Chandra, T. et al. "Paxos Made Live" (2007) [paper](https://research.google/pubs/paxos-made-live-an-engineering-perspective/)
+3. Chandra, T. et al. "Paxos Made Live" (2007) [paper](https://research.google/pubs/paxos-made-live-an-engineering-perspective-2006-invited-talk/)
 4. Ongaro, D. & Ousterhout, J. "In Search of an Understandable Consensus Algorithm (Raft)" (2014) [paper](https://raft.github.io/raft.pdf)
 5. Burrows, M. "The Chubby Lock Service" (2006) [paper](https://research.google/pubs/the-chubby-lock-service-for-loosely-coupled-distributed-systems/)
 6. Corbett, J. et al. "Spanner: Google's Globally-Distributed Database" (2012) [paper](https://research.google/pubs/spanner-googles-globally-distributed-database/)

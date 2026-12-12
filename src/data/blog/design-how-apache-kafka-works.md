@@ -532,7 +532,7 @@ Five design choices set Kafka apart:
 ## References
 
 1. Apache Kafka documentation — Design [doc](https://kafka.apache.org/documentation/#design)
-2. Kafka: a Distributed Messaging System for Log Processing (original paper) [paper](https://www.microsoft.com/en-us/research/publication/kafka-a-distributed-messaging-system-for-log-processing/)
+2. Kafka: a Distributed Messaging System for Log Processing (original paper) [paper](https://notes.stephenholiday.com/Kafka.pdf)
 3. LogSegment implementation [`storage/.../log/LogSegment.java`](https://github.com/apache/kafka/blob/trunk/storage/src/main/java/org/apache/kafka/storage/internals/log/LogSegment.java)
 4. UnifiedLog implementation [`storage/.../log/UnifiedLog.java`](https://github.com/apache/kafka/blob/trunk/storage/src/main/java/org/apache/kafka/storage/internals/log/UnifiedLog.java)
 5. OffsetIndex implementation [`storage/.../log/OffsetIndex.java`](https://github.com/apache/kafka/blob/trunk/storage/src/main/java/org/apache/kafka/storage/internals/log/OffsetIndex.java)

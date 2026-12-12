@@ -126,7 +126,7 @@ Before a pod can be scheduled, it enters the **scheduling queue**. This isn't a 
 1. **Pod priority** (from `PriorityClass`): Higher-priority pods are scheduled first.
 2. **Timestamp**: Among pods of equal priority, earlier arrivals go first.
 
-The queue implementation lives in [`pkg/scheduler/internal/queue/scheduling_queue.go`](https://github.com/kubernetes/kubernetes/blob/master/pkg/scheduler/internal/queue/scheduling_queue.go). It actually maintains three sub-queues:
+The queue implementation lives in [`pkg/scheduler/backend/queue/scheduling_queue.go`](https://github.com/kubernetes/kubernetes/blob/master/pkg/scheduler/backend/queue/scheduling_queue.go). It actually maintains three sub-queues:
 
 ```
   +------------------------------------------------------+
@@ -460,7 +460,7 @@ Important constraints on preemption:
 
 ## The Scheduler Cache
 
-The scheduler maintains an in-memory cache of the cluster state to avoid hitting the API server for every scheduling decision. This cache lives in [`pkg/scheduler/internal/cache/cache.go`](https://github.com/kubernetes/kubernetes/blob/master/pkg/scheduler/internal/cache/cache.go).
+The scheduler maintains an in-memory cache of the cluster state to avoid hitting the API server for every scheduling decision. This cache lives in [`pkg/scheduler/backend/cache/cache.go`](https://github.com/kubernetes/kubernetes/blob/master/pkg/scheduler/backend/cache/cache.go).
 
 ```
   +--------------------------------------------------+
@@ -677,10 +677,10 @@ curl localhost:10259/metrics | grep scheduler_preemption_attempts_total
 1. Kubernetes Scheduler documentation [doc](https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/)
 2. Scheduling Framework design [KEP](https://github.com/kubernetes/enhancements/tree/master/keps/sig-scheduling/624-scheduling-framework)
 3. kubernetes/kubernetes scheduler source [`pkg/scheduler/`](https://github.com/kubernetes/kubernetes/tree/master/pkg/scheduler)
-4. Scheduling queue implementation [`pkg/scheduler/internal/queue/scheduling_queue.go`](https://github.com/kubernetes/kubernetes/blob/master/pkg/scheduler/internal/queue/scheduling_queue.go)
+4. Scheduling queue implementation [`pkg/scheduler/backend/queue/scheduling_queue.go`](https://github.com/kubernetes/kubernetes/blob/master/pkg/scheduler/backend/queue/scheduling_queue.go)
 5. Framework interface [`pkg/scheduler/framework/interface.go`](https://github.com/kubernetes/kubernetes/blob/master/pkg/scheduler/framework/interface.go)
 6. NodeResourcesFit plugin [`pkg/scheduler/framework/plugins/noderesources/fit.go`](https://github.com/kubernetes/kubernetes/blob/master/pkg/scheduler/framework/plugins/noderesources/fit.go)
 7. Default preemption plugin [`pkg/scheduler/framework/plugins/defaultpreemption/default_preemption.go`](https://github.com/kubernetes/kubernetes/blob/master/pkg/scheduler/framework/plugins/defaultpreemption/default_preemption.go)
-8. Scheduler cache [`pkg/scheduler/internal/cache/cache.go`](https://github.com/kubernetes/kubernetes/blob/master/pkg/scheduler/internal/cache/cache.go)
+8. Scheduler cache [`pkg/scheduler/backend/cache/cache.go`](https://github.com/kubernetes/kubernetes/blob/master/pkg/scheduler/backend/cache/cache.go)
 9. Pod Priority and Preemption [doc](https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/)
 10. Topology Spread Constraints [doc](https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/)

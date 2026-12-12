@@ -586,7 +586,7 @@ These principles combine to produce a recovery algorithm that is correct under a
 
 ## References
 
-1. ARIES: A Transaction Recovery Method Supporting Fine-Granularity Locking and Partial Rollbacks Using Write-Ahead Logging -- C. Mohan, D. Haderle, B. Lindsay, H. Pirahesh, P. Schwarz (1992) [paper](https://cs.stanford.edu/people/chr101/aries.pdf)
+1. ARIES: A Transaction Recovery Method Supporting Fine-Granularity Locking and Partial Rollbacks Using Write-Ahead Logging -- C. Mohan, D. Haderle, B. Lindsay, H. Pirahesh, P. Schwarz (1992) [paper](https://research.ibm.com/publications/aries-a-transaction-recovery-method-supporting-fine-granularity-locking-and-partial-rollbacks-using-write-ahead-logging)
 2. PostgreSQL WAL and recovery, [`src/backend/access/transam/xlog.c`](https://github.com/postgres/postgres/blob/master/src/backend/access/transam/xlog.c)
 3. InnoDB redo log recovery, [`storage/innobase/log/log0recv.cc`](https://github.com/mysql/mysql-server/blob/trunk/storage/innobase/log/log0recv.cc)
 4. InnoDB transaction rollback, [`storage/innobase/trx/trx0trx.cc`](https://github.com/mysql/mysql-server/blob/trunk/storage/innobase/trx/trx0trx.cc)

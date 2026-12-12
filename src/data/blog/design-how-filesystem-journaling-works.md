@@ -596,5 +596,5 @@ This design makes ext4 resilient to crashes while keeping recovery time short, m
 - [Linux Kernel Documentation: ext4](https://www.kernel.org/doc/html/latest/filesystems/ext4/index.html)
 - [OSTEP Chapter: Crash Consistency: FSCK and Journaling](https://pages.cs.wisc.edu/~remzi/OSTEP/file-journaling.pdf)
 - [Ext4 Wiki: Ext4 Disk Layout](https://ext4.wiki.kernel.org/index.php/Ext4_Disk_Layout)
-- [LWN.net: The ext4 filesystem](https://lwn.net/Articles/276920/)
+- [Linux kernel documentation: ext4 journal](https://www.kernel.org/doc/html/latest/filesystems/ext4/journal.html)
 - [Stephen Tweedie's 1998 paper: Journaling the Linux ext2fs Filesystem](https://web.archive.org/web/20070927233605/http://olstrans.sourceforge.net/release/OLS2000-ext3/OLS2000-ext3.html)

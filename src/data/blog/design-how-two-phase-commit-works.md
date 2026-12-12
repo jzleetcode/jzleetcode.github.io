@@ -342,7 +342,7 @@ XA ROLLBACK 'transfer_tx_42';
 
 The XA protocol maps directly to 2PC: `XA PREPARE` is the vote phase, and `XA COMMIT`/`XA ROLLBACK` is the decision phase. MySQL's InnoDB engine logs the prepared state in the redo log, so prepared transactions survive server crashes.
 
-Source: [`sql/xa/xa_cmd.cc`](https://github.com/mysql/mysql-server/blob/trunk/sql/xa/xa_cmd.cc)
+Source: [XA statement implementations in `sql/xa/`](https://github.com/mysql/mysql-server/tree/trunk/sql/xa)
 
 ### TiDB: Percolator-Style 2PC
 

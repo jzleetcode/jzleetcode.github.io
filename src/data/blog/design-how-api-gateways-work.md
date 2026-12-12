@@ -148,7 +148,7 @@ The enduring idea is simple: make the boundary explicit. Put general network and
 ## References
 
 1. [Microsoft Azure Architecture Center: API gateway](https://learn.microsoft.com/en-us/azure/architecture/microservices/design/gateway)
-2. [Google Cloud Architecture Center: API gateways](https://cloud.google.com/architecture/apigateway)
+2. [Google Cloud documentation: About API Gateway](https://docs.cloud.google.com/api-gateway/docs/about-api-gateway)
 3. [RFC 9110: HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110)
 4. [W3C Trace Context](https://www.w3.org/TR/trace-context/)
 5. [OWASP API Security Top 10](https://owasp.org/www-project-api-security/)

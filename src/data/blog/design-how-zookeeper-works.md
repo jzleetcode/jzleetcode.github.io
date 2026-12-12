@@ -424,7 +424,7 @@ public Proposal propose(Request request) {
 
 ### Step 3: CommitProcessor
 
-[`CommitProcessor`](https://github.com/apache/zookeeper/blob/master/zookeeper-server/src/main/java/org/apache/zookeeper/server/CommitProcessor.java) is where the leader waits for a quorum of ACKs. When enough followers acknowledge the proposal, the transaction is committed:
+[`CommitProcessor`](https://github.com/apache/zookeeper/blob/master/zookeeper-server/src/main/java/org/apache/zookeeper/server/quorum/CommitProcessor.java) is where the leader waits for a quorum of ACKs. When enough followers acknowledge the proposal, the transaction is committed:
 
 ```java
 public class CommitProcessor extends ZooKeeperCriticalThread
@@ -715,7 +715,7 @@ Notice that the client connected to Follower 2, which forwarded the write to the
 1. [ZooKeeper: Wait-free coordination for Internet-scale systems](https://www.usenix.org/conference/usenix-atc-10/zookeeper-wait-free-coordination-internet-scale-systems) — Hunt et al., USENIX ATC 2010
 2. [Zab: High-performance broadcast for primary-backup systems](https://ieeexplore.ieee.org/document/5958223) — Junqueira, Reed, Serafini, IEEE DSN 2011
 3. [Apache ZooKeeper Source Code](https://github.com/apache/zookeeper) — GitHub repository
-4. [ZooKeeper Programmer's Guide](https://zookeeper.apache.org/doc/current/zookeeperProgrammersGuide.html) — Official documentation
-5. [ZooKeeper Recipes and Solutions](https://zookeeper.apache.org/doc/current/recipes.html) — Lock, leader election, and barrier recipes
+4. [ZooKeeper Programmer's Guide](https://zookeeper.apache.org/doc/r3.9.4/zookeeperProgrammers.html) — Official documentation
+5. [ZooKeeper Recipes and Solutions](https://zookeeper.apache.org/doc/r3.9.4/recipes.html) — Lock, leader election, and barrier recipes
 6. [The Chubby Lock Service for Loosely-Coupled Distributed Systems](https://research.google/pubs/pub27897/) — Burrows, OSDI 2006 (Google's inspiration for ZooKeeper)
-7. [ZooKeeper Internals](https://zookeeper.apache.org/doc/current/zookeeperInternals.html) — Official documentation on atomic broadcast and logging
+7. [ZooKeeper Internals](https://zookeeper.apache.org/doc/r3.9.4/zookeeperInternals.html) — Official documentation on atomic broadcast and logging

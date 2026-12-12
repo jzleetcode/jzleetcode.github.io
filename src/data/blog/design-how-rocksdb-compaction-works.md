@@ -454,6 +454,6 @@ No single strategy wins on all three. Leveled compaction optimizes for reads at 
 5. facebook/rocksdb compaction job [`db/compaction/compaction_job.cc`](https://github.com/facebook/rocksdb/blob/main/db/compaction/compaction_job.cc)
 6. facebook/rocksdb merging iterator [`table/merging_iterator.cc`](https://github.com/facebook/rocksdb/blob/main/table/merging_iterator.cc)
 7. facebook/rocksdb version set [`db/version_set.cc`](https://github.com/facebook/rocksdb/blob/main/db/version_set.cc)
-8. TiKV blog: GC in Compaction Filter [blog](https://tikv.org/blog/gc-in-compaction-filter/)
+8. TiDB documentation: [Garbage collection overview](https://docs.pingcap.com/tidb/stable/garbage-collection-overview/)
 9. The Log-Structured Merge-Tree (O'Neil et al., 1996) [paper](https://www.cs.umb.edu/~poneil/lsmtree.pdf)
 10. Mark Callaghan, "Read, Write, and Space Amplification" [slides](http://smalldatum.blogspot.com/2015/11/read-write-space-amplification-pick-2_23.html)

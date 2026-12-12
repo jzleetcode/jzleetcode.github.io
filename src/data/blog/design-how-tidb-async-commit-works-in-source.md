@@ -23,7 +23,7 @@ description: "A focused source walkthrough of TiDB Async Commit: how a SQL COMMI
 
 ## What Is Being Optimized?
 
-TiDB uses optimistic transactions backed by TiKV. In ordinary two-phase commit, the client first asks TiKV regions to prewrite locks, then obtains a commit timestamp and sends a commit request. A previous [2PC overview](./design-how-two-phase-commit-works.md) explains that general protocol and TiDB's primary-key model.
+TiDB uses optimistic transactions backed by TiKV. In ordinary two-phase commit, the client first asks TiKV regions to prewrite locks, then obtains a commit timestamp and sends a commit request. A previous [2PC overview](/posts/design-how-two-phase-commit-works/) explains that general protocol and TiDB's primary-key model.
 
 This post looks at a narrower implementation detail: **Async Commit** can let the SQL client report success after all participating regions have accepted their prewrite requests, without waiting for the usual timestamp-and-commit exchange. The transaction's commit timestamp is constrained by metadata collected during prewrite. Lock finalization can then continue in the background.
 

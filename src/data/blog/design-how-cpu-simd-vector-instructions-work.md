@@ -275,7 +275,7 @@ This is rarely necessary — intrinsics cover nearly all use cases and the compi
 
 ## Real-World Example: SIMD String Search in ClickHouse
 
-ClickHouse, the columnar database, uses SIMD extensively for string operations. Here is a simplified version of how it finds a byte in a buffer (similar to `memchr`), from [`src/Common/memcmpSmall.h`](https://github.com/ClickHouse/ClickHouse/blob/master/src/Common/memcmpSmall.h):
+ClickHouse, the columnar database, uses SIMD extensively for string operations. Here is a simplified version of how it finds a byte in a buffer (similar to `memchr`), from [`src/Common/memcmpSmall.h`](https://github.com/ClickHouse/ClickHouse/blob/v24.8.1.2684-lts/src/Common/memcmpSmall.h):
 
 ```cpp
 // Find first occurrence of 'needle' byte in 'haystack'
@@ -629,7 +629,7 @@ void init_simd_dispatch(void) {
 
 ## References
 
-- Intel Intrinsics Guide: [https://www.intel.com/content/www/us/en/docs/intrinsics-guide/](https://www.intel.com/content/www/us/en/docs/intrinsics-guide/) — searchable reference for all x86 SIMD intrinsics
+- Intel Intrinsics Guide: [https://www.intel.com/content/www/us/en/docs/intrinsics-guide/](https://www.intel.com/content/www/us/en/docs/intrinsics-guide/index.html) — searchable reference for all x86 SIMD intrinsics
 - Agner Fog's Optimization Manuals: [https://www.agner.org/optimize/](https://www.agner.org/optimize/) — definitive resource on x86 microarchitecture and instruction latencies
 - Daniel Lemire's blog: [https://lemire.me/blog/](https://lemire.me/blog/) — practical SIMD optimization for databases and JSON parsing
 - simdjson: [https://github.com/simdjson/simdjson](https://github.com/simdjson/simdjson) — SIMD-accelerated JSON parser, excellent learning resource

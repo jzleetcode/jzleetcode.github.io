@@ -570,7 +570,7 @@ Every major database implements these ideas in some form. Understanding the buff
 3. MySQL InnoDB LRU source [`storage/innobase/buf/buf0lru.cc`](https://github.com/mysql/mysql-server/blob/trunk/storage/innobase/buf/buf0lru.cc)
 4. MySQL InnoDB flush source [`storage/innobase/buf/buf0flu.cc`](https://github.com/mysql/mysql-server/blob/trunk/storage/innobase/buf/buf0flu.cc)
 5. MySQL InnoDB checkpoint source [`storage/innobase/log/log0chkp.cc`](https://github.com/mysql/mysql-server/blob/trunk/storage/innobase/log/log0chkp.cc)
-6. PostgreSQL Buffer Manager documentation [doc](https://www.postgresql.org/docs/current/storage-buffer.html)
+6. PostgreSQL resource configuration: [Memory settings](https://www.postgresql.org/docs/current/runtime-config-resource.html#RUNTIME-CONFIG-RESOURCE-MEMORY)
 7. PostgreSQL Clock-sweep algorithm, `src/backend/storage/buffer/freelist.c` [source](https://github.com/postgres/postgres/blob/master/src/backend/storage/buffer/freelist.c)
 8. InnoDB Buffer Pool configuration [doc](https://dev.mysql.com/doc/refman/8.0/en/innodb-buffer-pool-resize.html)
 9. Goetz Graefe, "The Five-Minute Rule" updates [paper](https://dl.acm.org/doi/10.1145/1363189.1363198)

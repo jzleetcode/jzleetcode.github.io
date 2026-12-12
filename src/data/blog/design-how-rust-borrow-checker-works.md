@@ -533,7 +533,7 @@ The cost is paid at compile time: longer compile times, and a learning curve as 
 
 ## References
 
-1. **The Rust Reference — Ownership** https://doc.rust-lang.org/reference/ownership.html
+1. **The Rust Programming Language — What Is Ownership?** https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html
 2. **The Rustonomicon — Ownership and Lifetimes** https://doc.rust-lang.org/nomicon/ownership.html
 3. **RFC 2094: Non-Lexical Lifetimes** https://rust-lang.github.io/rfcs/2094-nll.html
 4. **Rust Compiler Source — Borrow Checker** https://github.com/rust-lang/rust/tree/master/compiler/rustc_borrowck/src

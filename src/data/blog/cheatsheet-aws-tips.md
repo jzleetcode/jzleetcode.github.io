@@ -35,7 +35,7 @@ Region Examples
 References
 
 1. [country groupings](https://en.wikipedia.org/wiki/List_of_country_groupings)
-2. [ISO 3166 countries by region](https://gist.github.com/richjenks/15b75f1960bc3321e295)
+2. [ISO 3166-1 country codes](https://en.wikipedia.org/wiki/ISO_3166-1)
 
 ## Amazon DCV
 

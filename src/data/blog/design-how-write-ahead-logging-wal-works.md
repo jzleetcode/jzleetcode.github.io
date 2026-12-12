@@ -502,6 +502,6 @@ The WAL buffer size (default: 1/32 of `shared_buffers`, minimum 64 KB, maximum 1
 4. PostgreSQL source, WAL record structure [`src/include/access/xlogrecord.h`](https://github.com/postgres/postgres/blob/master/src/include/access/xlogrecord.h)
 5. PostgreSQL source, WAL insert path [`src/backend/access/transam/xloginsert.c`](https://github.com/postgres/postgres/blob/master/src/backend/access/transam/xloginsert.c)
 6. PostgreSQL source, WAL core and recovery [`src/backend/access/transam/xlog.c`](https://github.com/postgres/postgres/blob/master/src/backend/access/transam/xlog.c)
-7. ARIES: A Transaction Recovery Method (Mohan et al., 1992) [paper](https://cs.stanford.edu/people/chr101/aries.pdf)
+7. ARIES: A Transaction Recovery Method (Mohan et al., 1992) [paper](https://research.ibm.com/publications/aries-a-transaction-recovery-method-supporting-fine-granularity-locking-and-partial-rollbacks-using-write-ahead-logging)
 8. PostgreSQL WAL internals, PGCon talk by Heikki Linnakangas [slides](https://www.pgcon.org/2012/schedule/attachments/258_212_Internals%20Of%20PostgreSQL%20Wal.pdf)
 9. InnoDB Redo Log, MySQL docs [doc](https://dev.mysql.com/doc/refman/8.0/en/innodb-redo-log.html)

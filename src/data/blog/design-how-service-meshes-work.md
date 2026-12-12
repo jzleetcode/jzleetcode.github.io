@@ -211,7 +211,7 @@ When a new connection arrives, Envoy processes it through a **filter chain**:
 
 Filters are the extension point. Envoy ships with dozens of built-in filters (rate limiting, gRPC transcoding, Lua scripting, Wasm), and you can add custom ones. The filter chain configuration is specified per-listener.
 
-The filter chain matching logic lives in [`source/server/filter_chain_manager_impl.cc`](https://github.com/envoyproxy/envoy/blob/main/source/server/filter_chain_manager_impl.cc).
+The filter chain matching logic lives in [`source/common/listener_manager/filter_chain_manager_impl.cc`](https://github.com/envoyproxy/envoy/blob/main/source/common/listener_manager/filter_chain_manager_impl.cc).
 
 ## xDS: Dynamic Configuration Protocol
 
@@ -304,7 +304,7 @@ Pilot watches the Kubernetes API for `Service`, `Endpoints`, `Pod`, and Istio CR
 2. Translates the model into xDS resources for each connected Envoy.
 3. Pushes the xDS updates over the ADS stream.
 
-The translation logic is in [`pilot/pkg/model/`](https://github.com/istio/istio/tree/master/pilot/pkg/model) and the push mechanism in [`pilot/pkg/xds/push_context.go`](https://github.com/istio/istio/blob/master/pilot/pkg/xds/push_context.go).
+The translation logic is in [`pilot/pkg/model/`](https://github.com/istio/istio/tree/master/pilot/pkg/model) and the push mechanism in [`pilot/pkg/model/push_context.go`](https://github.com/istio/istio/blob/master/pilot/pkg/model/push_context.go).
 
 Each Envoy proxy gets a **tailored** configuration based on its namespace, labels, and which services it needs to communicate with. Istio calls this **Sidecar scoping** — it avoids sending every proxy the entire mesh configuration.
 
@@ -635,5 +635,5 @@ The application code simply called `http://reviews:8080/api/review/123`. Everyth
 6. **SPIFFE specification** — https://spiffe.io/docs/latest/spiffe-about/overview/
 7. **Istio performance benchmarks** — https://istio.io/latest/docs/ops/deployment/performance-and-scalability/
 8. **Envoy threading model blog post** — https://blog.envoyproxy.io/envoy-threading-model-a8d44b922310
-9. **Istio ambient mesh RFC** — https://github.com/istio/istio/tree/master/ambient
+9. **Istio ambient mode documentation** — https://istio.io/latest/docs/ambient/
 10. **Cilium service mesh** — https://docs.cilium.io/en/stable/network/servicemesh/

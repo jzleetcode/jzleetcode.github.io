@@ -17,7 +17,7 @@ description:
 
 ## Context
 
-Question Links: [LeetCode 1041](https://leetcode.com/problems/robot-bounded-in-circle/description/), [LintCode 1345](https://www.lintcode.com/problem/1345/), [GeeksForGeeks](https://www.geeksforgeeks.org/robot-bounded-in-circle/)
+Question Links: [LeetCode 1041](https://leetcode.com/problems/robot-bounded-in-circle/description/), [LintCode 1345](https://www.lintcode.com/problem/1345/)
 
 This is a popular question seen on LeetCode, LintCode, and GeeksForGeeks.
 

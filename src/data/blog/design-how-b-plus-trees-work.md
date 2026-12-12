@@ -495,11 +495,11 @@ The B+ tree is one of those designs where every detail — large nodes, data onl
 ## References
 
 1. R. Bayer, E. McCreight, "Organization and Maintenance of Large Ordered Indexes" (1970) [paper](https://infolab.usc.edu/csci585/Spring2010/den_ar/indexing.pdf)
-2. CMU 15-445 Database Systems — B+ Tree Indexes [lecture](https://15445.courses.cs.cmu.edu/fall2024/notes/07-trees1.pdf)
+2. CMU 15-445 Database Systems — B+ Tree Indexes [lecture](https://15445.courses.cs.cmu.edu/fall2024/notes/08-indexes1.pdf)
 3. SQLite B-tree implementation [`btree.c`](https://github.com/sqlite/sqlite/blob/master/src/btree.c)
 4. MySQL InnoDB index page structure [doc](https://dev.mysql.com/doc/refman/8.0/en/innodb-physical-structure.html)
 5. InnoDB page layout internals [blog](https://blog.jcole.us/2013/01/07/the-physical-structure-of-innodb-index-pages/)
 6. TiKV storage architecture [doc](https://docs.pingcap.com/tidb/stable/tikv-overview)
 7. RocksDB SSTable format [wiki](https://github.com/facebook/rocksdb/wiki/Rocksdb-BlockBasedTable-Format)
 8. "Database Internals" by Alex Petrov, O'Reilly (2019) — chapters on B-trees and LSM trees
-9. CMU 15-445 — Tree Index Concurrency Control [lecture](https://15445.courses.cs.cmu.edu/fall2024/notes/09-indexconcurrency.pdf)
+9. CMU 15-445 — Tree Index Concurrency Control [lecture](https://15445.courses.cs.cmu.edu/fall2024/notes/10-indexconcurrency.pdf)

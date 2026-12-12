@@ -442,7 +442,7 @@ An attacker can send a string like `"aaaaaaaaaaaaaaaaaaaaaaaaaaab"` that causes 
 Mitigations:
 - **Use a Thompson/NFA engine** (RE2, Go's regexp, Rust's regex crate) for untrusted input.
 - **Set timeouts** on regex matching in backtracking engines.
-- **Lint patterns** with tools like [recheck](https://makenowjust-labs.github.io/recheck/) or [safe-regex](https://github.com/substack/safe-regex) that detect vulnerable patterns.
+- **Lint patterns** with tools like [recheck](https://makenowjust-labs.github.io/recheck/) or [safe-regex](https://github.com/davisjam/safe-regex) that detect vulnerable patterns.
 - **Avoid nested quantifiers** like `(a+)+`, `(a*)*`, `(a|b+)*` in user-facing validation.
 
 ## Summary

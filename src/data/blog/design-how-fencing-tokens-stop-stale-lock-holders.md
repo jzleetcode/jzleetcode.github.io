@@ -61,7 +61,7 @@ This also explains why an external API that cannot inspect a token is difficult 
 
 ## Where can the number come from?
 
-A coordination system can issue a counter that increases with each successful acquisition. Some systems expose ordered revisions that can be used as building blocks: etcd's [API describes `create_revision`, `mod_revision`, and leases](https://etcd.io/docs/v3.5/learning/api/). That does **not** mean that attaching an etcd lease to a lock automatically fences an unrelated database: you still need to check that your chosen number advances on _every acquisition_ and that the destination enforces it. ZooKeeper's [lock recipe](https://zookeeper.apache.org/doc/current/recipes.html) similarly uses ordered, ephemeral-sequential nodes to decide who owns a lock; ordering at the coordinator alone is not enforcement at an external receiver.
+A coordination system can issue a counter that increases with each successful acquisition. Some systems expose ordered revisions that can be used as building blocks: etcd's [API describes `create_revision`, `mod_revision`, and leases](https://etcd.io/docs/v3.5/learning/api/). That does **not** mean that attaching an etcd lease to a lock automatically fences an unrelated database: you still need to check that your chosen number advances on _every acquisition_ and that the destination enforces it. ZooKeeper's [lock recipe](https://zookeeper.apache.org/doc/r3.9.4/recipes.html) similarly uses ordered, ephemeral-sequential nodes to decide who owns a lock; ordering at the coordinator alone is not enforcement at an external receiver.
 
 If all you need is to avoid duplicate cache recomputation, an expiring lock may be adequate. If a stale worker could corrupt authoritative data, ask two separate questions: **who currently holds the lease?** and **which worker's requests will the destination still accept?** Fencing tokens answer the second question only when the destination participates.
 
@@ -69,4 +69,4 @@ If all you need is to avoid duplicate cache recomputation, an expiring lock may 
 
 1. [Martin Kleppmann, "How to do distributed locking"](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html) — paused clients, fencing tokens, and the receiver's role.
 2. [etcd v3 API reference](https://etcd.io/docs/v3.5/learning/api/) — revision and lease primitives; not an external fencing implementation.
-3. [Apache ZooKeeper recipes: locks](https://zookeeper.apache.org/doc/current/recipes.html) — ordered ephemeral-sequential lock contenders.
+3. [Apache ZooKeeper recipes: locks](https://zookeeper.apache.org/doc/r3.9.4/recipes.html) — ordered ephemeral-sequential lock contenders.

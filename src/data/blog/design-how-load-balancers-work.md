@@ -163,7 +163,7 @@ Route to the backend with the fewest active connections. This adapts to varying 
   New request --> Backend B
 ```
 
-HAProxy's least-connections implementation lives in [`src/lb_leastconn.c`](https://github.com/haproxy/haproxy/blob/master/src/lb_leastconn.c). It uses a tree structure sorted by connection count:
+HAProxy's least-connections implementation lives in [`src/lb_fwlc.c`](https://github.com/haproxy/haproxy/blob/master/src/lb_fwlc.c). It uses a tree structure sorted by connection count:
 
 ```c
 static struct server *lb_leastconn_get_next(struct proxy *p)
@@ -430,5 +430,5 @@ This two-tier architecture is common:
 4. Linux IPVS (IP Virtual Server) [doc](http://www.linuxvirtualserver.org/software/ipvs.html)
 5. Mitzenmacher, "The Power of Two Choices in Randomized Load Balancing" [paper](https://www.eecs.harvard.edu/~michaelm/postscripts/tpds2001.pdf)
 6. Google SRE Book, Chapter 20: Load Balancing in the Datacenter [book](https://sre.google/sre-book/load-balancing-datacenter/)
-7. HAProxy source, least connections [`src/lb_leastconn.c`](https://github.com/haproxy/haproxy/blob/master/src/lb_leastconn.c)
+7. HAProxy source, least connections [`src/lb_fwlc.c`](https://github.com/haproxy/haproxy/blob/master/src/lb_fwlc.c)
 8. Nginx consistent hash module [`src/http/modules/ngx_http_upstream_hash_module.c`](https://github.com/nginx/nginx/blob/master/src/http/modules/ngx_http_upstream_hash_module.c)

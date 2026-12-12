@@ -142,7 +142,7 @@ becomes roughly:
   Return          // Return the accumulator
 ```
 
-Each bytecode handler is a small machine code snippet generated from [`src/interpreter/interpreter-generator.cc`](https://github.com/nicknisi/v8/blob/main/src/interpreter/interpreter-generator.cc) in V8.
+Each bytecode handler is a small machine code snippet generated from [`src/interpreter/interpreter-generator.cc`](https://github.com/v8/v8/blob/main/src/interpreter/interpreter-generator.cc) in V8.
 
 ## Step 2: Profiling — Watching the Hot Spots
 
@@ -344,7 +344,7 @@ In dynamically-typed languages, property access is expensive because objects can
 
 The IC remembers the **hidden class** (called a "Map" in V8) of the object and the offset where property `x` lives. On subsequent accesses with the same shape, it's a single memory load — no lookup needed.
 
-V8's IC implementation starts in [`src/ic/ic.cc`](https://github.com/nicknisi/v8/blob/main/src/ic/ic.cc).
+V8's IC implementation starts in [`src/ic/ic.cc`](https://github.com/v8/v8/blob/main/src/ic/ic.cc).
 
 ### Escape Analysis (HotSpot C2)
 
@@ -542,5 +542,5 @@ JIT compilation is the reason Java and JavaScript can compete with C/C++ on comp
 - [V8 Blog: Launching Ignition and TurboFan](https://v8.dev/blog/launching-ignition-and-turbofan) — V8's interpreter and top-tier compiler
 - [V8 Blog: Maglev](https://v8.dev/blog/maglev) — V8's mid-tier optimizing compiler
 - Aycock, J. (2003). "A Brief History of Just-In-Time." *ACM Computing Surveys*, 35(2), 97-113
-- [GraalVM: Understanding Compilation](https://www.graalvm.org/latest/graalvm-as-a-platform/language-implementation-framework/CompilationOverview/) — a modern JIT built on Truffle/Graal
+- [GraalVM Compiler](https://www.graalvm.org/latest/reference-manual/java/compiler/) — a modern JIT built on Truffle/Graal
 - [OpenJDK Source](https://github.com/openjdk/jdk) — `src/hotspot/share/compiler/` and `src/hotspot/share/opto/`

@@ -28,7 +28,7 @@ If all of a transaction's changes belong to one Region, coordinating a separate 
 
 This is a narrow source walkthrough of four pieces: TiDB's `tidb_enable_1pc` system variable, the code that passes the option to the transaction driver, `tikv/client-go`'s `twoPhaseCommitter`, and TiKV's prewrite command. The important repository boundary is that the 1PC coordinator lives in the separate `tikv/client-go` repository. TiDB sets the option; TiKV receives the request and performs the storage operation.
 
-This optimization is related to but distinct from [TiDB Async Commit](./design-how-tidb-async-commit-works-in-source.md). Async Commit can let the client return after the participants record enough information to determine a safe commit timestamp, while lock cleanup continues. With 1PC, a single TiKV Region commits the transaction while handling prewrite and returns the commit timestamp in that response.
+This optimization is related to but distinct from [TiDB Async Commit](/posts/design-how-tidb-async-commit-works-in-source/). Async Commit can let the client return after the participants record enough information to determine a safe commit timestamp, while lock cleanup continues. With 1PC, a single TiKV Region commits the transaction while handling prewrite and returns the commit timestamp in that response.
 
 ## Follow the option from TiDB to TiKV
 

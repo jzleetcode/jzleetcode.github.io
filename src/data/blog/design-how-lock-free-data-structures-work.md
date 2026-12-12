@@ -276,7 +276,7 @@ Instead of tagging the pointer, **prevent reclamation** of nodes that other thre
     - Will try again later
 ```
 
-This is used in Meta's [Folly library](https://github.com/facebook/folly/blob/main/folly/synchronization/HazardPointer.h) and is being standardized in C++26 (`std::hazard_pointer`).
+This is used in Meta's [Folly library](https://github.com/facebook/folly/blob/main/folly/synchronization/Hazptr.h) and is being standardized in C++26 (`std::hazard_pointer`).
 
 ### Solution 3: Epoch-Based Reclamation
 
@@ -538,5 +538,5 @@ Lock-free data structures trade simplicity for scalability:
 6. Linux kernel RCU [`include/linux/rcupdate.h`](https://github.com/torvalds/linux/blob/master/include/linux/rcupdate.h)
 7. Java ConcurrentLinkedQueue [`java/util/concurrent/ConcurrentLinkedQueue.java`](https://github.com/openjdk/jdk/blob/master/src/java.base/share/classes/java/util/concurrent/ConcurrentLinkedQueue.java)
 8. Crossbeam epoch-based reclamation [`crossbeam-epoch`](https://github.com/crossbeam-rs/crossbeam/tree/master/crossbeam-epoch/src)
-9. Facebook Folly hazard pointers [`folly/synchronization/HazardPointer.h`](https://github.com/facebook/folly/blob/main/folly/synchronization/HazardPointer.h)
+9. Facebook Folly hazard pointers [`folly/synchronization/Hazptr.h`](https://github.com/facebook/folly/blob/main/folly/synchronization/Hazptr.h)
 10. C++ memory model reference [cppreference](https://en.cppreference.com/w/cpp/atomic/memory_order)

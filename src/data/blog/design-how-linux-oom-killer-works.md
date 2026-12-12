@@ -328,4 +328,4 @@ The OOM killer is one of those kernel subsystems you hope never runs. But unders
 - [LWN.net: Taming the OOM killer (2009)](https://lwn.net/Articles/317814/)
 - [LWN.net: The oom_reaper (2016)](https://lwn.net/Articles/666024/)
 - [Kubernetes: Pod QoS and OOM scoring](https://kubernetes.io/docs/tasks/configure-pod-container/quality-service-pod/)
-- [Red Hat: Understanding the Linux OOM Killer](https://access.redhat.com/solutions/18626)
+- [Linux kernel documentation: Out of Memory Handling](https://www.kernel.org/doc/html/latest/mm/oom.html)

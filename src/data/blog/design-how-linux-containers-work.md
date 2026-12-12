@@ -476,7 +476,7 @@ Several mechanisms reduce this risk:
                         writes only go to explicitly mounted volumes
 ```
 
-The default Docker seccomp profile blocks over 40 syscalls. You can inspect it at [`moby/profiles/seccomp/default.json`](https://github.com/moby/moby/blob/master/profiles/seccomp/default.json). Each blocked syscall represents a potential privilege escalation that containers don't need.
+The default Docker seccomp profile blocks over 40 syscalls. You can inspect it at [`moby/profiles/seccomp/default.json`](https://github.com/moby/profiles/blob/main/seccomp/default.json). Each blocked syscall represents a potential privilege escalation that containers don't need.
 
 ## Putting It All Together
 
@@ -530,6 +530,6 @@ No hypervisor, no guest OS, no hardware emulation. Just a regular Linux process 
 5. runc — OCI reference runtime [repo](https://github.com/opencontainers/runc)
 6. Linux kernel PID implementation [`kernel/pid.c`](https://github.com/torvalds/linux/blob/master/kernel/pid.c)
 7. Linux kernel cgroup implementation [`kernel/cgroup/cgroup.c`](https://github.com/torvalds/linux/blob/master/kernel/cgroup/cgroup.c)
-8. Docker seccomp default profile [`default.json`](https://github.com/moby/moby/blob/master/profiles/seccomp/default.json)
+8. Docker seccomp default profile [`default.json`](https://github.com/moby/profiles/blob/main/seccomp/default.json)
 9. What even is a container: namespaces and cgroups [blog](https://jvns.ca/blog/2016/10/10/what-even-is-a-container/)
 10. Michael Kerrisk, Namespaces in operation [LWN series](https://lwn.net/Articles/531114/)

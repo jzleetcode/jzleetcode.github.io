@@ -16,7 +16,7 @@ description:
 
 ## Description
 
-Question Links: [LeetCode 2962](https://leetcode.com/problems/count-subarrays-where-the-maximum-element-appears-at-least-k-times/description/)
+Question Links: [LeetCode 2962](https://leetcode.com/problems/count-subarrays-where-max-element-appears-at-least-k-times/description/)
 
 You are given an integer array `nums` and a **positive** integer `k`.
 
